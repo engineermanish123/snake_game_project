@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Snake Game Debug</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .debug { background: #f0f0f0; padding: 10px; margin: 10px 0; }
+        .error { background: #ffe6e6; padding: 10px; margin: 10px 0; }
+        .success { background: #e6ffe6; padding: 10px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Snake Game Debug</h1>
+    <div id="debug-info"></div>
+    
+    <h2>Test Game</h2>
+    <iframe src="http://localhost:8000" width="800" height="600" style="border: 1px solid #ccc;"></iframe>
+    
+    <script>
+        const debugInfo = document.getElementById('debug-info');
+        
+        function addMessage(message, type = 'debug') {
+            const div = document.createElement('div');
+            div.className = type;
+            div.textContent = new Date().toLocaleTimeString() + ': ' + message;
+            debugInfo.appendChild(div);
+        }
+        
+        // Test API connectivity
+        fetch('http://localhost:8000/stats')
+            .then(response => response.json())
+            .then(data => {
+                addMessage('API Connection: SUCCESS', 'success');
+                addMessage('Stats: ' + JSON.stringify(data), 'success');
+            })
+            .catch(error => {
+                addMessage('API Connection: FAILED - ' + error.message, 'error');
+            });
+        
+        // Test favicon
+        fetch('http://localhost:8000/favicon.ico')
+            .then(response => {
+                addMessage('Favicon: Status ' + response.status, response.ok ? 'success' : 'debug');
+            })
+            .catch(error => {
+                addMessage('Favicon: FAILED - ' + error.message, 'error');
+            });
+        
+        // Check for JavaScript errors
+        window.addEventListener('error', function(e) {
+            addMessage('JavaScript Error: ' + e.message + ' at ' + e.filename + ':' + e.lineno, 'error');
+        });
+        
+        addMessage('Debug page loaded successfully', 'success');
+    </script>
+</body>
+</html>

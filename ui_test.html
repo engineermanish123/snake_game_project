@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Snake Game UI Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f0f0f0; }
+        .test { background: white; padding: 15px; margin: 10px 0; border-radius: 8px; }
+        .pass { background: #d4edda; border: 1px solid #c3e6cb; }
+        .fail { background: #f8d7da; border: 1px solid #f5c6cb; }
+        iframe { width: 100%; height: 500px; border: 2px solid #333; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Snake Game UI Functionality Test</h1>
+    <div id="test-results"></div>
+    
+    <h2>Game Preview</h2>
+    <iframe src="http://localhost:8000"></iframe>
+    
+    <script>
+        const results = document.getElementById('test-results');
+        
+        function addTest(name, passed, details = '') {
+            const div = document.createElement('div');
+            div.className = `test ${passed ? 'pass' : 'fail'}`;
+            div.innerHTML = `
+                <strong>${passed ? 'PASS' : 'FAIL'}</strong>: ${name}
+                ${details ? '<br><small>' + details + '</small>' : ''}
+            `;
+            results.appendChild(div);
+        }
+        
+        // Test 1: Server connectivity
+        fetch('http://localhost:8000/stats')
+            .then(response => response.json())
+            .then(data => {
+                addTest('Server Connectivity', true, `Status: ${response.status}`);
+            })
+            .catch(error => {
+                addTest('Server Connectivity', false, error.message);
+            });
+        
+        // Test 2: Favicon endpoint
+        fetch('http://localhost:8000/favicon.ico')
+            .then(response => {
+                addTest('Favicon Endpoint', response.ok, `Status: ${response.status}`);
+            })
+            .catch(error => {
+                addTest('Favicon Endpoint', false, error.message);
+            });
+        
+        // Test 3: Leaderboard endpoint
+        fetch('http://localhost:8000/leaderboard')
+            .then(response => response.json())
+            .then(data => {
+                addTest('Leaderboard Endpoint', true, `Scores: ${data.leaderboard.length}`);
+            })
+            .catch(error => {
+                addTest('Leaderboard Endpoint', false, error.message);
+            });
+        
+        // Test 4: Game config endpoint
+        fetch('http://localhost:8000/game-config')
+            .then(response => response.json())
+            .then(data => {
+                addTest('Game Config Endpoint', true, `Grid size: ${data.grid_size}`);
+            })
+            .catch(error => {
+                addTest('Game Config Endpoint', false, error.message);
+            });
+        
+        addTest('Test Page Loaded', true, 'All tests initialized');
+        
+        // Instructions for manual testing
+        setTimeout(() => {
+            const instructions = document.createElement('div');
+            instructions.className = 'test';
+            instructions.innerHTML = `
+                <strong>Manual Testing Instructions:</strong><br>
+                1. Enter your name in the input field<br>
+                2. Click "Start Game" button<br>
+                3. Use arrow keys or WASD to move<br>
+                4. Test Pause/Resume functionality<br>
+                5. Test Restart button<br>
+                6. Try different difficulty levels<br>
+                7. Check if wall wrapping works<br>
+                8. Verify snake has eyes and proper design
+            `;
+            results.appendChild(instructions);
+        }, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "scores": [
+    {
+      "player_name": "Anonymous",
+      "score": 540,
+      "timestamp": "2026-04-07T10:58:11.913Z"
+    },
+    {
+      "player_name": "Anonymous",
+      "score": 490,
+      "timestamp": "2026-04-07T09:37:22.340Z"
+    },
+    {
+      "player_name": "Anonymous",
+      "score": 450,
+      "timestamp": "2026-04-07T12:00:12.947Z"
+    },
+    {
+      "player_name": "Manish Singh",
+      "score": 350,
+      "timestamp": "2026-04-07T08:20:30.227Z"
+    },
+    {
+      "player_name": "Anonymous",
+      "score": 280,
+      "timestamp": "2026-04-07T12:07:58.148Z"
+    },
+    {
+      "player_name": "Anonymous",
+      "score": 250,
+      "timestamp": "2026-04-07T09:27:27.672Z"
+    },
+    {
+      "player_name": "Anonymous",
+      "score": 190,
+      "timestamp": "2026-04-07T10:52:43.601Z"
+    },
+    {
+      "player_name": "Anonymous",
+      "score": 110,
+      "timestamp": "2026-04-07T09:33:43.494Z"
+    },
+    {
+      "player_name": "Anonymous",
+      "score": 70,
+      "timestamp": "2026-04-07T08:16:56.469Z"
+    },
+    {
+      "player_name": "Manish Singh",
+      "score": 70,
+      "timestamp": "2026-04-07T08:17:19.063Z"
+    }
+  ],
+  "players": {
+    "manish singh": {
+      "name": "manish singh",
+      "high_score": 0,
+      "games_played": 0,
+      "total_score": 0
+    },
+    "Manish Singh": {
+      "name": "Manish Singh",
+      "high_score": 350,
+      "games_played": 2,
+      "total_score": 420
+    },
+    "Manish singh": {
+      "name": "Manish singh",
+      "high_score": 0,
+      "games_played": 0,
+      "total_score": 0
+    },
+    "Anonymous": {
+      "name": "Anonymous",
+      "high_score": 540,
+      "games_played": 8,
+      "total_score": 2380
+    }
+  },
+  "game_configs": {
+    "initial_speed": 100,
+    "speed_increment": 5,
+    "max_speed": 50,
+    "grid_size": 20,
+    "canvas_size": 400
+  }
+}
